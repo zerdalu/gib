@@ -1,0 +1,133 @@
+@theme {
+  /* Base Spacing Unit */
+  --spacing: 0.25rem;
+
+  /* Typography Families */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography Metrics */
+  --tracking-ui: -0.01em;
+  --tracking-mono: 0.02em;
+  --tracking-heading: -0.02em;
+  --font-weight-ui: 500;
+  --font-weight-heading: 600;
+
+  /* Surface Hierarchy (Light: Sage Mist / Dark: Obsidian Forest Glass) */
+  --color-surface-canvas: light-dark(oklch(0.965 0.009 152), oklch(0.145 0.018 156));
+  --color-surface-100: light-dark(oklch(0.992 0.005 152 / 0.84), oklch(0.2 0.02 155 / 0.72));
+  --color-surface-200: light-dark(oklch(0.99 0.006 152 / 0.94), oklch(0.225 0.022 155 / 0.9));
+  --color-surface-300: light-dark(oklch(0.935 0.012 152), oklch(0.265 0.024 155));
+  --color-surface-sunken: light-dark(oklch(0.918 0.013 152), oklch(0.115 0.016 156));
+  --color-surface-hover: light-dark(oklch(0.892 0.018 150), oklch(0.305 0.034 152));
+  --color-surface-active: light-dark(oklch(0.855 0.024 150), oklch(0.345 0.04 152));
+  --color-surface-backdrop: light-dark(oklch(0.15 0.018 155 / 0.48), oklch(0.08 0.012 155 / 0.76));
+
+  /* Text Hierarchy (WCAG AA Compliant) */
+  --color-text-primary: light-dark(oklch(0.16 0.02 155), oklch(0.955 0.008 155));
+  --color-text-secondary: light-dark(oklch(0.34 0.024 154), oklch(0.81 0.018 155));
+  --color-text-muted: light-dark(oklch(0.45 0.022 154), oklch(0.69 0.022 155));
+  --color-text-disabled: light-dark(oklch(0.58 0.014 154), oklch(0.54 0.016 155));
+  --color-text-on-accent: light-dark(oklch(0.985 0.006 150), oklch(0.13 0.02 155));
+  --color-text-inverse: light-dark(oklch(0.965 0.009 152), oklch(0.145 0.018 156));
+
+  /* Borders & Focus Rings */
+  --color-border-subtle: light-dark(oklch(0.45 0.03 152 / 0.16), oklch(0.85 0.03 152 / 0.12));
+  --color-border-default: light-dark(oklch(0.42 0.035 152 / 0.34), oklch(0.82 0.035 152 / 0.24));
+  --color-border-strong: light-dark(oklch(0.38 0.06 150 / 0.52), oklch(0.76 0.12 146 / 0.48));
+  --color-border-focus: light-dark(oklch(0.46 0.155 148), oklch(0.76 0.19 145));
+
+  /* Brand & Accent (Bioluminescent Emerald) */
+  --color-accent-primary: light-dark(oklch(0.46 0.155 148), oklch(0.74 0.19 145));
+  --color-accent-primary-hover: light-dark(oklch(0.41 0.155 148), oklch(0.79 0.19 145));
+  --color-accent-primary-active: light-dark(oklch(0.36 0.145 148), oklch(0.68 0.18 145));
+  --color-accent-subtle: light-dark(oklch(0.52 0.16 148 / 0.14), oklch(0.74 0.19 145 / 0.16));
+  --color-accent-border: light-dark(oklch(0.46 0.155 148 / 0.45), oklch(0.74 0.19 145 / 0.44));
+  --color-accent-secondary: light-dark(oklch(0.52 0.12 175), oklch(0.72 0.13 175));
+
+  /* Spatial Glass Node & Connector Tokens */
+  --color-node-frame: light-dark(oklch(0.42 0.04 152 / 0.22), oklch(0.86 0.04 150 / 0.16));
+  --color-node-frame-active: light-dark(oklch(0.46 0.155 148 / 0.48), oklch(0.76 0.19 145 / 0.46));
+  --color-node-surface: light-dark(oklch(0.99 0.006 152 / 0.78), oklch(0.2 0.02 155 / 0.68));
+  --color-node-border: light-dark(oklch(0.42 0.04 152 / 0.22), oklch(0.88 0.03 150 / 0.14));
+  --color-node-featured-border: light-dark(oklch(0.48 0.15 148 / 0.48), oklch(0.78 0.19 145 / 0.48));
+  --color-node-featured-text: light-dark(oklch(0.17 0.035 152), oklch(0.97 0.008 150));
+  --color-node-featured-muted: light-dark(oklch(0.35 0.045 152), oklch(0.9 0.04 148));
+  --color-node-featured-danger: light-dark(oklch(0.42 0.18 26), oklch(0.84 0.14 26));
+  --color-node-featured-well: light-dark(oklch(0.985 0.012 150 / 0.82), oklch(0.15 0.045 150 / 0.52));
+  --color-node-featured-well-border: light-dark(oklch(0.46 0.14 148 / 0.32), oklch(0.84 0.11 146 / 0.28));
+  --color-node-glow: light-dark(oklch(0.55 0.16 146 / 0.22), oklch(0.68 0.2 145 / 0.34));
+  --color-connector-active: light-dark(oklch(0.48 0.16 148), oklch(0.76 0.2 145));
+  --color-connector-muted: light-dark(oklch(0.45 0.025 154 / 0.5), oklch(0.84 0.02 155 / 0.46));
+
+  /* Semantic Status: Success */
+  --color-status-success: light-dark(oklch(0.48 0.15 148), oklch(0.75 0.18 145));
+  --color-status-success-bg: light-dark(oklch(0.52 0.15 148 / 0.12), oklch(0.75 0.18 145 / 0.14));
+  --color-status-success-border: light-dark(oklch(0.48 0.15 148 / 0.45), oklch(0.75 0.18 145 / 0.44));
+  --color-status-success-text: light-dark(oklch(0.35 0.12 148), oklch(0.85 0.14 145));
+
+  /* Semantic Status: Warning */
+  --color-status-warning: light-dark(oklch(0.6 0.15 78), oklch(0.8 0.16 86));
+  --color-status-warning-bg: light-dark(oklch(0.8 0.16 86 / 0.18), oklch(0.8 0.16 86 / 0.15));
+  --color-status-warning-border: light-dark(oklch(0.54 0.14 78 / 0.48), oklch(0.8 0.16 86 / 0.45));
+  --color-status-warning-text: light-dark(oklch(0.38 0.12 74), oklch(0.89 0.13 86));
+
+  /* Semantic Status: Danger */
+  --color-status-danger: light-dark(oklch(0.5 0.19 26), oklch(0.68 0.19 26));
+  --color-status-danger-active: light-dark(oklch(0.44 0.19 26), oklch(0.64 0.19 26));
+  --color-status-danger-bg: light-dark(oklch(0.55 0.19 26 / 0.12), oklch(0.68 0.19 26 / 0.16));
+  --color-status-danger-border: light-dark(oklch(0.5 0.19 26 / 0.45), oklch(0.68 0.19 26 / 0.46));
+  --color-status-danger-text: light-dark(oklch(0.4 0.17 26), oklch(0.84 0.14 26));
+
+  /* Semantic Status: Info */
+  --color-status-info: light-dark(oklch(0.48 0.13 220), oklch(0.74 0.13 215));
+  --color-status-info-bg: light-dark(oklch(0.52 0.13 220 / 0.12), oklch(0.74 0.13 215 / 0.14));
+  --color-status-info-border: light-dark(oklch(0.48 0.13 220 / 0.45), oklch(0.74 0.13 215 / 0.44));
+  --color-status-info-text: light-dark(oklch(0.36 0.12 220), oklch(0.86 0.11 215));
+
+  /* Architectural Geometry (Radii) */
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --radius-panel-inner: max(0px, calc(var(--radius-panel) - 1px));
+  --radius-node-frame: calc(var(--radius-panel) + 0.5rem);
+  --radius-badge: 9999px;
+  --radius-toggle: 0.3125rem;
+  --radius-track: 9999px;
+
+  /* Elevation & Depth (Shadows) */
+  --shadow-control: 0 1px 2px 0 light-dark(oklch(0.16 0.02 155 / 0.08), oklch(0 0 0 / 0.32));
+  --shadow-panel:
+    0 14px 32px -10px light-dark(oklch(0.18 0.03 155 / 0.12), oklch(0 0 0 / 0.46)),
+    inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.6), oklch(1 0 0 / 0.08));
+  --shadow-floating:
+    0 18px 40px -8px light-dark(oklch(0.16 0.03 155 / 0.16), oklch(0 0 0 / 0.58)),
+    inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.65), oklch(1 0 0 / 0.1));
+  --shadow-modal:
+    0 28px 56px -12px light-dark(oklch(0.14 0.03 155 / 0.24), oklch(0 0 0 / 0.74)),
+    inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.1));
+  --shadow-node-featured:
+    0 24px 56px -14px light-dark(oklch(0.48 0.15 148 / 0.22), oklch(0.55 0.19 145 / 0.32)),
+    0 8px 24px -6px light-dark(oklch(0.15 0.03 155 / 0.14), oklch(0 0 0 / 0.56)),
+    inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.8), oklch(0.86 0.16 145 / 0.35));
+
+  /* Backdrop & Transition Blur */
+  --blur-overlay: 8px;
+  --blur-floating: 16px;
+  --blur-transition: 2px;
+
+  /* Motion Curves & Animations */
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --animate-progress-indeterminate: progress-indeterminate 1.4s var(--ease-in-out) infinite;
+
+  @keyframes progress-indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+}
