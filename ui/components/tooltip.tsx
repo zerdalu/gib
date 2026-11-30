@@ -46,7 +46,7 @@ export function TooltipContent({
       >
         <BaseTooltip.Popup
           className={cn(
-            "max-w-(--available-width) border border-border-default bg-surface-200 px-control-px-sm py-1 font-mono text-xs text-text-primary shadow-floating backdrop-blur-floating select-none",
+            "max-w-(--available-width) border border-border-default bg-surface-200 px-control-px-sm py-1 font-sans text-xs text-text-primary shadow-floating backdrop-blur-floating select-none",
             "origin-(--transform-origin) rounded-control transition-popup duration-tooltip ease-ui data-ending-style:duration-exit",
             "data-starting-style:scale-tooltip data-starting-style:opacity-0",
             "data-ending-style:scale-tooltip data-ending-style:opacity-0",

@@ -43,7 +43,7 @@ export function Button({
   return (
     <BaseButton
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center border font-mono font-ui tracking-ui whitespace-nowrap select-none",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center border font-control font-ui tracking-ui whitespace-nowrap select-none",
         "min-h-hit min-w-hit rounded-control transition-control duration-control ease-ui",
         "active:scale-press",
         "focus-ring",

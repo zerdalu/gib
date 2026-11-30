@@ -80,7 +80,7 @@ export type DialogTitleProps = ComponentProps<typeof BaseDialog.Title>;
 export function DialogTitle({ className, ...props }: DialogTitleProps): ReactElement {
   return (
     <BaseDialog.Title
-      className={cn("font-display text-base font-heading tracking-heading text-text-primary", className)}
+      className={cn("font-title text-base font-heading tracking-heading text-text-primary", className)}
       {...props}
     />
   );

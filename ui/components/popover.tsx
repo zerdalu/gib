@@ -58,7 +58,7 @@ export type PopoverTitleProps = ComponentProps<typeof BasePopover.Title>;
 export function PopoverTitle({ className, ...props }: PopoverTitleProps): ReactElement {
   return (
     <BasePopover.Title
-      className={cn("font-display text-sm font-heading tracking-heading text-text-primary", className)}
+      className={cn("font-title text-sm font-heading tracking-heading text-text-primary", className)}
       {...props}
     />
   );

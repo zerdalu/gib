@@ -1,52 +1,5 @@
 @layer base {
   :root {
-    color-scheme: light dark;
-
-    /* Control Density & Panel Spacing Tokens */
-    --control-h-xs: 1.5rem;
-    --control-h-sm: 1.875rem;
-    --control-h-md: 2.25rem;
-    --control-h-lg: 2.625rem;
-    --control-px-xs: 0.5rem;
-    --control-px-sm: 0.625rem;
-    --control-px-md: 0.875rem;
-    --control-px-lg: 1.125rem;
-    --panel-p-sm: 0.875rem;
-    --panel-p: 1.25rem;
-    --panel-p-lg: 1.5rem;
-
-    /* Interactive Control Geometry Tokens */
-    --hit-target-min: 1.5rem;
-    --checkbox-size: 1.125rem;
-    --switch-w: 2.75rem;
-    --switch-h: 1.5rem;
-    --switch-pad: 0.125rem;
-    --switch-thumb: calc(var(--switch-h) - (var(--switch-pad) * 2) - 2px);
-    --switch-travel: calc(var(--switch-w) - var(--switch-h));
-    --slider-track-h: 0.5rem;
-    --slider-thumb: 1.125rem;
-    --progress-track-h: 0.5rem;
-
-    /* Focus Ring & State Tokens */
-    --focus-ring-width: 2px;
-    --focus-ring-offset: 2px;
-    --focus-ring-offset-tight: 1px;
-    --opacity-disabled: 0.45;
-
-    /* Motion Tokens */
-    --duration-exit: 100ms;
-    --duration-tooltip: 125ms;
-    --duration-control: 150ms;
-    --duration-overlay: 200ms;
-    --duration-toast: 250ms;
-    --ease-toggle: var(--ease-ui);
-    --scale-press: 0.97;
-    --scale-press-sm: 0.95;
-    --scale-popup: 0.95;
-    --scale-tooltip: 0.97;
-    --scale-thumb-hover: 1.05;
-    --scale-thumb-drag: 1.1;
-
     /* Atmospheric Canvas & Spatial Glass Surfaces */
     --surface-canvas-image:
       radial-gradient(
@@ -82,25 +35,6 @@
         light-dark(oklch(0.87 0.075 150 / 0.98), oklch(0.22 0.08 150 / 0.94)) 100%
       );
     --scrollbar-size: 6px;
-  }
-
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :root {
-      --scale-press: 1;
-      --scale-press-sm: 1;
-      --scale-popup: 1;
-      --scale-tooltip: 1;
-      --scale-thumb-hover: 1;
-      --scale-thumb-drag: 1;
-    }
   }
 
   #root {

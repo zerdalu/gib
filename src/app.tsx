@@ -194,7 +194,7 @@ function StackNode({ group, isActive, onActivate }: StackNodeProps): ReactElemen
             {renderGroupIcon(group.id, isActive)}
             <h2
               id={`stack-group-${group.id}`}
-              className="truncate font-display text-sm font-heading tracking-heading text-text-primary"
+              className="truncate font-title text-sm font-heading tracking-heading text-text-primary"
             >
               {group.title}
             </h2>
@@ -344,10 +344,7 @@ export function App(): ReactElement {
                       className="inline-block size-4.5 bg-accent-primary"
                     />
                   </span>
-                  <h1
-                    id="gib-overview"
-                    className="font-display text-xl font-heading tracking-heading text-text-primary"
-                  >
+                  <h1 id="gib-overview" className="font-title text-xl font-heading tracking-heading text-text-primary">
                     Gib
                   </h1>
                 </div>
@@ -392,7 +389,7 @@ export function App(): ReactElement {
                   </span>
                   <h2
                     id="quick-clone-heading"
-                    className="font-display text-sm font-heading tracking-heading whitespace-nowrap text-node-featured-text"
+                    className="font-title text-sm font-heading tracking-heading whitespace-nowrap text-node-featured-text"
                   >
                     Quick Clone
                   </h2>

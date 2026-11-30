@@ -38,7 +38,7 @@ export function TabsTrigger({ className, ...props }: TabsTriggerProps): ReactEle
   return (
     <BaseTabs.Tab
       className={cn(
-        "relative z-10 inline-flex h-control-sm min-h-hit min-w-hit shrink-0 cursor-pointer items-center justify-center gap-1.5 px-control-px-md font-mono text-xs font-ui tracking-ui whitespace-nowrap text-text-muted select-none",
+        "relative z-10 inline-flex h-control-sm min-h-hit min-w-hit shrink-0 cursor-pointer items-center justify-center gap-1.5 px-control-px-md font-control text-xs font-ui tracking-ui whitespace-nowrap text-text-muted select-none",
         "rounded-control transition-colors duration-control ease-ui",
         "hover:text-text-secondary",
         "focus-ring",

@@ -118,7 +118,7 @@ export type SelectGroupLabelProps = ComponentProps<typeof BaseSelect.GroupLabel>
 export function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps): ReactElement {
   return (
     <BaseSelect.GroupLabel
-      className={cn("px-control-px-sm py-1 font-mono text-xs font-ui tracking-mono text-text-muted", className)}
+      className={cn("px-control-px-sm py-1 font-label text-xs font-ui tracking-mono text-text-muted", className)}
       {...props}
     />
   );

@@ -1,28 +1,4 @@
-/* Explicit Motion Utilities */
-@utility transition-control {
-  transition-property: color, background-color, border-color, scale;
-}
-
-@utility transition-popup {
-  transition-property: scale, opacity;
-}
-
-@utility transition-switch-thumb {
-  transition-property: translate, background-color;
-}
-
-@utility transition-toast {
-  transition-property: translate, transform, opacity;
-}
-
-@utility transition-tabs {
-  transition-property: translate, width;
-}
-
-@utility transition-progress {
-  transition-property: width;
-}
-
+/* App-Specific Motion Utilities */
 @utility transition-icon {
   transition-property: opacity, scale, filter;
 }
@@ -33,58 +9,4 @@
 
 @utility transition-connector {
   transition-property: stroke, opacity;
-}
-
-@utility duration-exit {
-  --tw-duration: var(--duration-exit);
-  transition-duration: var(--duration-exit);
-}
-
-@utility duration-tooltip {
-  --tw-duration: var(--duration-tooltip);
-  transition-duration: var(--duration-tooltip);
-}
-
-@utility duration-control {
-  --tw-duration: var(--duration-control);
-  transition-duration: var(--duration-control);
-}
-
-@utility duration-overlay {
-  --tw-duration: var(--duration-overlay);
-  transition-duration: var(--duration-overlay);
-}
-
-@utility duration-toast {
-  --tw-duration: var(--duration-toast);
-  transition-duration: var(--duration-toast);
-}
-
-@utility ease-toggle {
-  --tw-ease: var(--ease-toggle);
-  transition-timing-function: var(--ease-toggle);
-}
-
-@utility scale-press {
-  scale: var(--scale-press);
-}
-
-@utility scale-press-sm {
-  scale: var(--scale-press-sm);
-}
-
-@utility scale-popup {
-  scale: var(--scale-popup);
-}
-
-@utility scale-tooltip {
-  scale: var(--scale-tooltip);
-}
-
-@utility scale-thumb-hover {
-  scale: var(--scale-thumb-hover);
-}
-
-@utility scale-thumb-drag {
-  scale: var(--scale-thumb-drag);
 }

@@ -135,7 +135,7 @@ export type MenuGroupLabelProps = ComponentProps<typeof BaseMenu.GroupLabel>;
 export function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps): ReactElement {
   return (
     <BaseMenu.GroupLabel
-      className={cn("px-control-px-sm py-1 font-mono text-xs font-ui tracking-mono text-text-muted", className)}
+      className={cn("px-control-px-sm py-1 font-label text-xs font-ui tracking-mono text-text-muted", className)}
       {...props}
     />
   );

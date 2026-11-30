@@ -26,7 +26,7 @@ export type CardTitleProps = HTMLAttributes<HTMLHeadingElement>;
 
 export function CardTitle({ className, children, ...props }: CardTitleProps): ReactElement {
   return (
-    <h3 className={cn("font-display text-sm font-heading tracking-heading text-text-primary", className)} {...props}>
+    <h3 className={cn("font-title text-sm font-heading tracking-heading text-text-primary", className)} {...props}>
       {children}
     </h3>
   );

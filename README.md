@@ -1,6 +1,11 @@
 # Gib
 
-**Gib** is a full-stack edge application template powered by React, Hono, and Cloudflare Workers. It includes a token-driven UI system built on Base UI and Tailwind CSS v4 where colors, theme polarity, typography, geometry, elevation, density, control proportions, focus rings, hit targets, and motion are all controlled via CSS variables—allowing new projects to adopt a completely different visual identity by editing `src/styles/` without touching component code.
+**Gib** is a full-stack edge application template powered by React, Hono, and Cloudflare Workers. It includes a self-contained, token-driven UI system built on Base UI and Tailwind CSS v4 where colors, theme polarity, typography, geometry, elevation, density, control proportions, focus rings, hit targets, and motion are all controlled via CSS variables—allowing new projects to adopt a completely different visual identity by overriding tokens in `src/styles/` without touching `ui/`.
+
+## Styling Architecture
+
+- **`ui/styles/`** — Self-contained design system stylesheet contract imported via `ui/styles/index.css`. Defines neutral `@theme default` tokens, structural control/spacing/hit-target/focus utilities, motion utilities, and baseline `:root` control geometry and light/dark `color-scheme` rules so `ui/` has zero dependency on `src/`.
+- **`src/styles/`** — Application-level theme overrides (`@theme`) and project-specific tokens, utilities, motion rules, and canvas styles. Removing or replacing `src/styles/` leaves all `ui/` primitives functional with neutral, WCAG AA-compliant defaults.
 
 ## Library Stack
 

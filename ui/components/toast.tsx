@@ -82,13 +82,13 @@ function ToastList(): ReactElement {
             <div className="flex min-w-0 flex-1 items-start gap-2.5">
               <span className={cn("mt-1.5 size-2 shrink-0 rounded-track", indicatorDotClasses[variant])} />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <BaseToast.Title className="font-mono text-xs font-ui tracking-ui text-text-primary" />
+                <BaseToast.Title className="font-sans text-xs font-ui tracking-ui text-text-primary" />
                 <BaseToast.Description className="font-sans text-xs text-text-secondary" />
                 {toast.actionProps ? (
                   <div className="pt-1.5">
                     <BaseToast.Action
                       className={cn(
-                        "inline-flex h-control-xs min-h-hit min-w-hit shrink-0 cursor-pointer items-center justify-center border border-border-default bg-surface-300 px-control-px-xs font-mono text-xs font-ui tracking-ui text-text-primary shadow-control select-none",
+                        "inline-flex h-control-xs min-h-hit min-w-hit shrink-0 cursor-pointer items-center justify-center border border-border-default bg-surface-300 px-control-px-xs font-control text-xs font-ui tracking-ui text-text-primary shadow-control select-none",
                         "rounded-control transition-control duration-control ease-ui",
                         "hover:border-border-strong hover:bg-surface-hover active:scale-press active:bg-surface-active",
                         "focus-ring",
