@@ -9,8 +9,8 @@ export function Separator({ className, orientation = "horizontal", ...props }: S
     <BaseSeparator
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border-subtle",
-        orientation === "horizontal" ? "h-px w-full" : "w-px self-stretch",
+        "shrink-0 self-stretch bg-border-subtle",
+        orientation === "horizontal" ? "h-px w-full" : "h-auto w-px",
         className,
       )}
       {...props}
