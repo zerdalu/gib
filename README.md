@@ -7,6 +7,10 @@
 - **`ui/styles/`** — Self-contained design system stylesheet contract imported via `ui/styles/index.css`. Defines neutral `@theme default` tokens, structural control/spacing/hit-target/focus utilities, motion utilities, and baseline `:root` control geometry and light/dark `color-scheme` rules so `ui/` has zero dependency on `src/`.
 - **`src/styles/`** — Application-level theme overrides (`@theme`) and project-specific tokens, utilities, motion rules, and canvas styles. Removing or replacing `src/styles/` leaves all `ui/` primitives functional with neutral, WCAG AA-compliant defaults.
 
+## Secrets & Environment Variables
+
+Local secrets (`.dev.vars`) are stored outside the repository at `~/.config/gib-secrets/<project-name>/` via Vite's `envDir` so AI agents cannot read API keys from the workspace. See [SECRETS.md](./SECRETS.md) for the full setup checklist when cloning Gib for a new project.
+
 ## Library Stack
 
 - React - https://react.dev/
