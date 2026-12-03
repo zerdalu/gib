@@ -1,12 +1,19 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "react-perf", "jsx-a11y", "promise", "import"],
+  "jsPlugins": ["oxlint-tailwindcss"],
   "categories": {
     "correctness": "error"
   },
   "options": {
     "typeAware": true,
     "typeCheck": true
+  },
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "src/index.css",
+      "rootFontSize": 16
+    }
   },
   "rules": {
     "no-restricted-imports": [
@@ -32,7 +39,26 @@
       {
         "allowConstantExport": true
       }
-    ]
+    ],
+    "tailwindcss/no-conflicting-classes": "error",
+    "tailwindcss/no-contradicting-variants": "warn",
+    "tailwindcss/no-dark-without-light": "warn",
+    "tailwindcss/no-duplicate-classes": "warn",
+    "tailwindcss/no-dynamic-classes": "error",
+    "tailwindcss/no-unknown-classes": "error",
+    "tailwindcss/enforce-canonical": "warn",
+    "tailwindcss/enforce-negative-arbitrary-values": "warn",
+    "tailwindcss/no-deprecated-classes": "error",
+    "tailwindcss/no-unnecessary-arbitrary-value": "warn",
+    "tailwindcss/prefer-scale-token": ["warn", { "step": 0.25 }],
+    "tailwindcss/prefer-theme-tokens": "warn",
+    "tailwindcss/consistent-variant-order": "warn",
+    "tailwindcss/enforce-consistent-important-position": "warn",
+    "tailwindcss/enforce-consistent-variable-syntax": "warn",
+    "tailwindcss/enforce-shorthand": "warn",
+    "tailwindcss/enforce-sort-order": "warn",
+    "tailwindcss/no-unnecessary-whitespace": "warn",
+    "tailwindcss/no-hardcoded-colors": "warn"
   },
   "overrides": [
     {

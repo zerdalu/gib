@@ -215,7 +215,7 @@ function StackNode({ group, isActive, onActivate }: StackNodeProps): ReactElemen
                 rel="noopener noreferrer"
                 onMouseEnter={handleActivate}
                 onFocus={handleActivate}
-                className="group flex min-h-hit min-w-hit items-center justify-between gap-2 rounded-control px-control-px-sm py-1 text-text-primary focus-ring transition-control duration-control ease-ui hover:bg-accent-subtle hover:text-text-primary active:scale-press active:bg-surface-active"
+                className="group flex min-h-hit min-w-hit items-center justify-between gap-2 rounded-control px-control-px-sm py-1 text-text-primary focus-ring transition-control duration-control ease-ui hover:bg-accent-subtle active:scale-press active:bg-surface-active"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span className="font-mono text-xs text-text-muted tabular-nums transition-colors duration-control ease-ui group-hover:text-accent-primary">
@@ -308,7 +308,7 @@ export function App(): ReactElement {
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 py-5 md:px-10 md:py-6">
         <div className="my-auto flex w-full flex-col">
           <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-0">
-            <div className="flex flex-col items-center lg:col-span-5 lg:flex-row lg:items-center lg:pl-14">
+            <div className="flex flex-col items-center lg:col-span-5 lg:flex-row lg:pl-14">
               <div className="relative flex flex-col items-center gap-2">
                 <NodeFrame
                   active

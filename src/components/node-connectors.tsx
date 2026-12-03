@@ -8,7 +8,7 @@ export interface HorizontalConnectorProps {
 export function HorizontalConnector({ className }: HorizontalConnectorProps): ReactElement {
   return (
     <div aria-hidden="true" className={cn("relative hidden h-14 items-center justify-center lg:flex", className)}>
-      <svg viewBox="0 0 180 56" fill="none" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+      <svg viewBox="0 0 180 56" fill="none" preserveAspectRatio="none" className="size-full overflow-visible">
         <path
           d="M 0 28 C 56 20, 124 36, 180 28"
           stroke="var(--color-connector-active)"
@@ -65,7 +65,7 @@ export function BranchConnector({ ids, activeId, className }: BranchConnectorPro
 
   return (
     <div aria-hidden="true" className={cn("relative hidden h-14 w-full lg:block", className)}>
-      <svg viewBox="0 0 1000 56" fill="none" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+      <svg viewBox="0 0 1000 56" fill="none" preserveAspectRatio="none" className="size-full overflow-visible">
         {orderedBranches.map(({ id, geometry, isActive }) => {
           if (!geometry) {
             return null;
@@ -125,7 +125,7 @@ export function ConvergeConnector({ activeIndex, className }: ConvergeConnectorP
 
   return (
     <div aria-hidden="true" className={cn("relative hidden h-11 w-full lg:block", className)}>
-      <svg viewBox="0 0 1000 44" fill="none" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+      <svg viewBox="0 0 1000 44" fill="none" preserveAspectRatio="none" className="size-full overflow-visible">
         {orderedPaths.map(({ startX, index, isActive }) => {
           const strokeColor = isActive ? "var(--color-connector-active)" : "var(--color-connector-muted)";
           const primaryPath = `M ${startX} 0 C ${startX} 24, 500 18, 500 44`;

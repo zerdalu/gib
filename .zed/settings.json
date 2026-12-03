@@ -28,7 +28,7 @@
     },
     "tailwindcss-language-server": {
       "settings": {
-        "classFunctions": ["cva", "cx"],
+        "classFunctions": ["cn", "cva", "cx"],
         "lint": {
           "suggestCanonicalClasses": "warning"
         }

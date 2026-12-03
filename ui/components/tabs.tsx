@@ -54,5 +54,5 @@ export function TabsTrigger({ className, ...props }: TabsTriggerProps): ReactEle
 export type TabsContentProps = ComponentProps<typeof BaseTabs.Panel>;
 
 export function TabsContent({ className, ...props }: TabsContentProps): ReactElement {
-  return <BaseTabs.Panel className={cn("focus-ring outline-none", className)} {...props} />;
+  return <BaseTabs.Panel className={cn("focus-ring", className)} {...props} />;
 }

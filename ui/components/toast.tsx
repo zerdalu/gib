@@ -68,7 +68,7 @@ function ToastList(): ReactElement {
             className={cn(
               "group relative flex w-full items-start justify-between gap-3 border p-panel-sm shadow-floating backdrop-blur-floating",
               "rounded-panel transition-toast duration-toast ease-ui",
-              "translate-x-0 translate-y-0",
+              "translate-0",
               "data-swiping:translate-x-(--toast-swipe-movement-x) data-swiping:translate-y-(--toast-swipe-movement-y) data-swiping:transition-none data-swiping:select-none",
               "data-ending-style:opacity-0 data-ending-style:duration-control data-limited:opacity-0 data-starting-style:opacity-0",
               "motion-safe:data-ending-style:translate-y-full motion-safe:data-starting-style:translate-y-full",
