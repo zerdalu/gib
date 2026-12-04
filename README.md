@@ -13,21 +13,25 @@ Local secrets (`.dev.vars`) are stored outside the repository at `~/.config/gib-
 
 ## Library Stack
 
-- React - https://react.dev/
-- Base UI - https://base-ui.com/
-- Tailwind CSS - https://tailwindcss.com/
-- cn - https://github.com/shadcn-ui/cn
-- Phosphor Icons - https://phosphoricons.com/
-- Zustand - https://zustand.docs.pmnd.rs/
-- Valibot - https://valibot.dev/
-- Hono - https://hono.dev/
-- Cloudflare CLI - https://developers.cloudflare.com/cf/get-started/
-- Vite - https://vite.dev/
-- Oxlint - https://oxc.rs/docs/guide/usage/linter.html
-- Oxfmt - https://oxc.rs/docs/guide/usage/formatter.html
-- Vitest - https://vitest.dev/
-- Babel - https://babel.dev/
-- TypeScript - https://www.typescriptlang.org/
+- React > https://react.dev/
+- Base UI > https://base-ui.com/
+- Tailwind CSS > https://tailwindcss.com/
+- cn > https://github.com/shadcn-ui/cn
+- Phosphor Icons > https://phosphoricons.com/
+- Zustand > https://zustand.docs.pmnd.rs/
+- Valibot > https://valibot.dev/
+- Hono > https://hono.dev/
+- Cloudflare CLI > https://developers.cloudflare.com/cf/get-started/
+- Vite > https://vite.dev/
+- Oxlint > https://oxc.rs/docs/guide/usage/linter.html
+- Oxfmt > https://oxc.rs/docs/guide/usage/formatter.html
+- Vitest > https://vitest.dev/
+- Babel > https://babel.dev/
+- TypeScript > https://www.typescriptlang.org/
+
+### Plugins
+
+- oxlint-tailwindcss > https://github.com/sergioazoc/oxlint-tailwindcss
 
 ## TODO
 
