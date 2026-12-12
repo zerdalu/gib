@@ -19,7 +19,7 @@
     "@base-ui/react": "^1.9.0",
     "@phosphor-icons/react": "^2.1.10",
     "cn": "^0.5.2",
-    "hono": "^5.0.0",
+    "hono": "^5.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "valibot": "^1.6.0",
@@ -27,16 +27,16 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.17",
-    "@cloudflare/vite-plugin": "^2.0.1",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/babel__core": "^7.20.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
-    "cf": "1.0.0",
+    "cf": "1.1.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tailwindcss": "^1.17.3",
@@ -46,5 +46,5 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
