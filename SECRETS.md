@@ -7,11 +7,10 @@ This template keeps local API keys and secrets **outside the repository** so AI 
 1. **No `.dev.vars` in the repository root**
    - `.dev.vars*` remains in `.gitignore` as a fallback safety net.
 2. **External `envDir` in `vite.config.ts`**
-   - `vite.config.ts` reads `"name"` from `package.json` and points Vite's `envDir` to:
+   - `vite.config.ts` uses `tools/secrets.ts` to read `"name"` from `package.json` and point Vite's `envDir` to:
      ```text
-     ${XDG_CONFIG_HOME:-~/.config}/gib-secrets/<project-name>
+     ~/.esrar/<project-name>
      ```
-   - On a standard Debian setup, this resolves to `~/.config/gib-secrets/<project-name>`.
    - Both Vite and `@cloudflare/vite-plugin` load `.dev.vars` (and `.env*`) from `envDir` automatically and watch it for changes during `pnpm dev`.
 3. **Zed IDE fallback protection in `.zed/settings.json`**
    - `private_files` includes `**/.dev.vars*` alongside Zed's default sensitive file patterns (`**/.env*`, `**/*.pem`, `**/*.key`, `**/*.cert`, `**/*.crt`, `**/secrets.yml`), blocking Zed's built-in agent from reading a `.dev.vars` file if one is ever recreated inside the workspace.
@@ -32,10 +31,10 @@ Update `"name"` in `package.json` (and `worker.name` in `cloudflare.config.ts`) 
 }
 ```
 
-`vite.config.ts` automatically resolves the secrets folder from `package.json`'s `"name"`:
+`tools/secrets.ts` (imported by `vite.config.ts`) automatically resolves the secrets folder from `package.json`'s `"name"`:
 
-- `"my-app"` → `~/.config/gib-secrets/my-app`
-- `"@scope/my-app"` → `~/.config/gib-secrets/@scope/my-app`
+- `"my-app"` → `~/.esrar/my-app`
+- `"@scope/my-app"` → `~/.esrar/@scope/my-app`
 
 ### 2. Create the external secrets folder and `.dev.vars`
 
@@ -43,10 +42,10 @@ Run this in your terminal (replace `my-app` with your `package.json` `"name"`):
 
 ```bash
 PROJECT_NAME="my-app"
-SECRETS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/gib-secrets/$PROJECT_NAME"
+SECRETS_DIR="$HOME/.esrar/$PROJECT_NAME"
 
 mkdir -p "$SECRETS_DIR"
-chmod 700 "${XDG_CONFIG_HOME:-$HOME/.config}/gib-secrets" "$SECRETS_DIR"
+chmod 700 "$HOME/.esrar" "$SECRETS_DIR"
 touch "$SECRETS_DIR/.dev.vars"
 chmod 600 "$SECRETS_DIR/.dev.vars"
 ```
@@ -85,7 +84,7 @@ Why declare `bindings.secret()` explicitly?
 
 ### 4. Add secret values to `.dev.vars`
 
-Open `~/.config/gib-secrets/<project-name>/.dev.vars` in a terminal editor (outside the project workspace) and add your key/value pairs:
+Open `~/.esrar/<project-name>/.dev.vars` in a terminal editor (outside the project workspace) and add your key/value pairs:
 
 ```dotenv
 OPENAI_API_KEY=sk-...
@@ -120,11 +119,11 @@ pnpm dev
 
 - Variables prefixed with `VITE_` are statically embedded into the client-side browser bundle and are publicly visible.
 - Keep all API keys as Worker secrets (`bindings.secret()` in `cloudflare.config.ts` + `.dev.vars`) and call third-party APIs from `worker/`.
-- Because `envDir` is set globally in `vite.config.ts`, any local `.env` / `.env.local` files for non-secret `VITE_*` variables are also resolved from `~/.config/gib-secrets/<project-name>/`.
+- Because `envDir` is set globally in `vite.config.ts`, any local `.env` / `.env.local` files for non-secret `VITE_*` variables are also resolved from `~/.esrar/<project-name>/`.
 
 ### Production secrets (Cloudflare)
 
-`~/.config/gib-secrets/<project-name>/.dev.vars` is **for local development only** (`pnpm dev` / `pnpm preview`). Before or after deploying with `pnpm run deploy`, set production secrets on Cloudflare directly (via the Cloudflare dashboard or CLI):
+`~/.esrar/<project-name>/.dev.vars` is **for local development only** (`pnpm dev` / `pnpm preview`). Before or after deploying with `pnpm run deploy`, set production secrets on Cloudflare directly (via the Cloudflare dashboard or CLI):
 
 ```bash
 pnpm exec cf workers secrets update OPENAI_API_KEY --type secret_text --text "..."
@@ -149,13 +148,13 @@ In addition to this repo's `.zed/settings.json` (`private_files`) and manually r
     "tool_permissions": {
       "tools": {
         "read_file": {
-          "always_deny": [{ "pattern": "gib-secrets" }, { "pattern": "\\.dev\\.vars" }]
+          "always_deny": [{ "pattern": "\\.esrar" }, { "pattern": "\\.dev\\.vars" }]
         },
         "edit_file": {
-          "always_deny": [{ "pattern": "gib-secrets" }, { "pattern": "\\.dev\\.vars" }]
+          "always_deny": [{ "pattern": "\\.esrar" }, { "pattern": "\\.dev\\.vars" }]
         },
         "terminal": {
-          "always_deny": [{ "pattern": "gib-secrets" }, { "pattern": "\\.dev\\.vars" }]
+          "always_deny": [{ "pattern": "\\.esrar" }, { "pattern": "\\.dev\\.vars" }]
         }
       }
     }
@@ -165,4 +164,4 @@ In addition to this repo's `.zed/settings.json` (`private_files`) and manually r
 
 ### Operational habit to maintain
 
-Because `pnpm dev` loads your real keys into the local Worker runtime, review agent edits in `worker/` and `vite.config.ts` before starting or refreshing the dev server to ensure no code logs or returns `c.env.<SECRET>` in terminal output or HTTP responses.
+Because `pnpm dev` loads your real keys into the local Worker runtime, review agent edits in `worker/`, `tools/secrets.ts`, and `vite.config.ts` before starting or refreshing the dev server to ensure no code logs or returns `c.env.<SECRET>` in terminal output or HTTP responses.
