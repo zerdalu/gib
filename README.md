@@ -9,7 +9,7 @@
 
 ## Secrets & Environment Variables
 
-Local secrets (`.dev.vars`) are stored outside the repository at `~/.esrar/<project-name>/` via Vite's `envDir` so AI agents cannot read API keys from the workspace. See [SECRETS.md](./SECRETS.md) for the full setup checklist when cloning Gib for a new project.
+Local secrets (`.dev.vars`) are stored outside the repository at `~/.esrar/<project-name>/` via Vite's `envDir` so AI agents cannot read API keys from the workspace. See [docs/SECRETS.md](./docs/SECRETS.md) for the full setup checklist when cloning Gib for a new project.
 
 ## Library Stack
 
