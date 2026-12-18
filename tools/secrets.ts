@@ -1,11 +1,15 @@
 import { readFileSync } from "node:fs";
-import os from "node:os";
-import path from "node:path";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 export function resolveSecretsEnvDir(): string {
-  const { name: projectName } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
-    name: string;
-  };
+  const pkg: unknown = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const projectName =
+    typeof pkg === "object" && pkg !== null && "name" in pkg && typeof pkg.name === "string" ? pkg.name.trim() : "";
 
-  return path.join(os.homedir(), ".esrar", projectName);
+  if (!projectName) {
+    throw new Error('package.json must define a non-empty "name" field.');
+  }
+
+  return join(homedir(), ".esrar", projectName);
 }
