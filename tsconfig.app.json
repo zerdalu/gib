@@ -27,8 +27,9 @@
     "paths": {
       "@shared/*": ["./shared/*"],
       "@ui/*": ["./ui/*"],
+      "@router/*": ["./router/*"],
       "@/*": ["./src/*"]
     }
   },
-  "include": ["shared", "ui", "src"]
+  "include": ["shared", "ui", "router", "src"]
 }

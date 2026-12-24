@@ -66,6 +66,18 @@
       "rules": {
         "no-restricted-imports": "off"
       }
+    },
+    {
+      "files": ["src/pages/**"],
+      "rules": {
+        "react/only-export-components": [
+          "warn",
+          {
+            "allowConstantExport": true,
+            "allowExportNames": ["meta"]
+          }
+        ]
+      }
     }
   ]
 }

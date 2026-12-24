@@ -47,6 +47,19 @@
   </head>
   <body class="bg-surface-canvas text-text-primary antialiased">
     <div id="root"></div>
+    <script>
+      try {
+        var root = document.getElementById("root");
+        var prerendered = root && root.dataset.prerenderedPath;
+        if (root && prerendered) {
+          var current = window.location.pathname.replace(/\/+$/, "") || "/";
+          if (prerendered !== current) {
+            root.innerHTML = "";
+            delete root.dataset.prerenderedPath;
+          }
+        }
+      } catch {}
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

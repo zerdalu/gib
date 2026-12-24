@@ -76,11 +76,8 @@ export interface ThemeStore {
   readonly syncTheme: (theme: ThemePreference) => void;
 }
 
-const initialTheme = readStoredTheme();
-applyThemePreference(initialTheme);
-
 export const useThemeStore = create<ThemeStore>()((set) => ({
-  theme: initialTheme,
+  theme: ThemePreferences.System,
   setTheme: (theme: ThemePreference): void => {
     applyThemePreference(theme);
     writeStoredTheme(theme);
@@ -91,3 +88,9 @@ export const useThemeStore = create<ThemeStore>()((set) => ({
     set({ theme });
   },
 }));
+
+const storedTheme = readStoredTheme();
+applyThemePreference(storedTheme);
+if (storedTheme !== ThemePreferences.System) {
+  useThemeStore.setState({ theme: storedTheme });
+}
