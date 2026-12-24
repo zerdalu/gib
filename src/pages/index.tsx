@@ -5,7 +5,7 @@ import { QuickCopy } from "@/components/quick-copy";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type { PageMeta } from "@router/index";
 import { NodeFrameVariants, NodePortSides, NodePortTones, QuickCopyVariants } from "@/variants";
-import { ArrowUpRightIcon, CpuIcon, StackIcon, TerminalIcon, WrenchIcon } from "@phosphor-icons/react";
+import { ArrowUpLeftIcon, ArrowUpRightIcon, CpuIcon, StackIcon, TerminalIcon, WrenchIcon } from "@phosphor-icons/react";
 import { Separator } from "@ui/index";
 import { cn } from "cn";
 import { useState, type CSSProperties, type ReactElement } from "react";
@@ -31,6 +31,7 @@ interface StackGroup {
   readonly items: readonly StackLibrary[];
 }
 
+const ZERDALU_URL = "https://zerdalu.com";
 const GITHUB_URL = "https://github.com/zerdalu/gib";
 const REPO_SSH_URL = "git@github.com:zerdalu/gib.git";
 
@@ -212,16 +213,16 @@ export function HomePage(): ReactElement {
   return (
     <div className="flex min-h-dvh flex-col text-text-primary">
       <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-6 pt-5 pb-3.5 md:px-10 md:pt-6">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex size-control-sm items-center justify-center rounded-control border border-node-border bg-node-glass shadow-control backdrop-blur-overlay">
-            <span
-              aria-hidden="true"
-              style={GIB_ICON_MASK_STYLE}
-              className="inline-block size-4.5 shrink-0 bg-accent-primary"
-            />
-          </span>
-          <span className="font-mono text-sm font-heading tracking-mono text-text-primary uppercase">Gib</span>
-        </div>
+        <a
+          href={ZERDALU_URL}
+          className="group inline-flex min-h-hit min-w-hit items-center gap-2 rounded-control px-1 font-mono text-sm font-ui tracking-mono text-text-secondary focus-ring transition-colors duration-control ease-ui hover:text-text-primary active:scale-press"
+        >
+          <ArrowUpLeftIcon
+            aria-hidden="true"
+            className="size-4.5 shrink-0 text-text-muted transition-[color,translate] duration-control ease-ui group-hover:text-accent-primary motion-safe:group-hover:-translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+          />
+          <span>zerdalu.com</span>
+        </a>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -249,27 +250,22 @@ export function HomePage(): ReactElement {
         <div className="my-auto flex w-full flex-col">
           <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-0">
             <div className="flex flex-col items-center lg:col-span-5 lg:flex-row lg:pl-14">
-              <div className="relative flex flex-col items-center gap-2">
-                <NodeFrame
-                  active
-                  ports={EMBLEM_PORTS}
-                  className="w-28"
-                  contentClassName="flex aspect-square items-center justify-center p-panel-sm"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-4 rounded-full bg-node-glow opacity-45 blur-xl"
-                  />
-                  <span
-                    aria-hidden="true"
-                    style={GIB_ICON_MASK_STYLE}
-                    className="relative inline-block size-9 bg-text-primary"
-                  />
-                </NodeFrame>
-                <span className="font-mono text-xs tracking-mono whitespace-nowrap text-text-secondary lg:absolute lg:top-full lg:mt-2">
-                  Edge Template
-                </span>
-              </div>
+              <NodeFrame
+                active
+                ports={EMBLEM_PORTS}
+                className="relative w-28"
+                contentClassName="flex aspect-square items-center justify-center p-panel-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-4 rounded-full bg-node-glow opacity-45 blur-xl"
+                />
+                <span
+                  aria-hidden="true"
+                  style={GIB_ICON_MASK_STYLE}
+                  className="relative inline-block size-9 bg-text-primary"
+                />
+              </NodeFrame>
 
               <HorizontalConnector className="lg:flex-1" />
             </div>

@@ -215,7 +215,7 @@
     <!-- Stack Pills -->
     <g
             transform="translate(44, 174)"
-            font-family="Geist Mono, ui-monospace, monospace"
+            font-family="Google Sans Code, ui-monospace, monospace"
             font-size="13"
             font-weight="500"
         >
@@ -340,14 +340,14 @@
             x="44"
             y="47"
             fill="#9fd0b4"
-            font-family="Geist Mono, ui-monospace, monospace"
+            font-family="Google Sans Code, ui-monospace, monospace"
             font-size="16"
         >$</text>
     <text
             x="66"
             y="47"
             fill="#f3faf5"
-            font-family="Geist Mono, ui-monospace, monospace"
+            font-family="Google Sans Code, ui-monospace, monospace"
             font-size="16"
             letter-spacing="0.02em"
         >
