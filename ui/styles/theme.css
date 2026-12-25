@@ -77,8 +77,10 @@
 
   /* Geometry (Radii) */
   --radius-control: 0.5rem;
+  --radius-control-inner: max(0px, calc(var(--radius-control) - 0.125rem - 1px));
   --radius-panel: 0.75rem;
   --radius-panel-inner: max(0px, calc(var(--radius-panel) - 1px));
+  --radius-panel-inset: max(0px, calc(var(--radius-panel) - 0.25rem - 1px));
   --radius-badge: 9999px;
   --radius-toggle: 0.3125rem;
   --radius-track: 9999px;

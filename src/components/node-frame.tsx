@@ -55,20 +55,25 @@ export function NodeFrame({
       {isFeatured ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-4 -z-10 rounded-node-frame bg-node-glow opacity-75 blur-2xl"
+          className="pointer-events-none absolute -inset-4 -z-10 rounded-node-glow bg-node-glow opacity-75 blur-2xl"
         />
       ) : null}
 
       <svg
         aria-hidden="true"
-        viewBox="0 0 36 36"
+        viewBox="0 0 40 40"
         fill="none"
         className={cn(
-          "pointer-events-none absolute -top-2 -left-2 size-9 transition-colors duration-overlay ease-ui",
+          "pointer-events-none absolute -top-2 -left-2 size-10 transition-colors duration-overlay ease-ui",
           isHighlighted ? "text-node-frame-active" : "text-node-frame",
         )}
       >
-        <path d="M 1 35 V 31 C 1 14.43 14.43 1 31 1 H 35" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+        <path
+          d="M 0.5 37 V 33 A 32.5 32.5 0 0 1 33 0.5 H 37"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
       </svg>
 
       <div

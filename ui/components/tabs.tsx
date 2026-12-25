@@ -14,7 +14,7 @@ export function TabsList({ className, children, ...props }: TabsListProps): Reac
   return (
     <BaseTabs.List
       className={cn(
-        "relative inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto border border-border-subtle bg-surface-sunken px-1 py-1.5",
+        "relative inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto border border-border-subtle bg-surface-sunken p-0.5",
         "rounded-control",
         className,
       )}
@@ -24,7 +24,7 @@ export function TabsList({ className, children, ...props }: TabsListProps): Reac
       <BaseTabs.Indicator
         className={cn(
           "absolute top-0 left-0 z-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top)",
-          "rounded-control border border-border-default bg-surface-200 shadow-control",
+          "rounded-control-inner border border-border-default bg-surface-200 shadow-control",
           "transition-tabs duration-overlay ease-in-out motion-reduce:transition-none",
         )}
       />
@@ -39,7 +39,7 @@ export function TabsTrigger({ className, ...props }: TabsTriggerProps): ReactEle
     <BaseTabs.Tab
       className={cn(
         "relative z-10 inline-flex h-control-sm min-h-hit min-w-hit shrink-0 cursor-pointer items-center justify-center gap-1.5 px-control-px-md font-control text-xs font-ui tracking-ui whitespace-nowrap text-text-muted select-none",
-        "rounded-control transition-colors duration-control ease-ui",
+        "rounded-control-inner transition-colors duration-control ease-ui",
         "hover:text-text-secondary",
         "focus-ring",
         "data-active:text-text-primary",

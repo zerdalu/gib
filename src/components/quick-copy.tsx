@@ -215,14 +215,14 @@ export function QuickCopy({
   return (
     <div
       className={cn(
-        "inline-flex w-fit max-w-full min-w-0 items-center gap-2 rounded-control border py-1 pr-1 pl-3.5",
+        "inline-flex w-fit max-w-full min-w-0 items-center gap-2 rounded-control border py-0.5 pr-0.5 pl-3.5",
         isFeatured
           ? "border-node-featured-well-border bg-node-featured-well text-node-featured-text backdrop-blur-overlay"
           : "border-border-default bg-surface-100 text-text-primary shadow-control",
         className,
       )}
     >
-      <div className="-my-0.5 flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-1 pr-1">
+      <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-1 pr-1">
         <span
           aria-hidden="true"
           className={cn(
@@ -259,7 +259,7 @@ export function QuickCopy({
               autoCapitalize="none"
               autoCorrect="off"
               className={cn(
-                "col-start-1 row-start-1 font-mono tracking-mono shadow-none",
+                "col-start-1 row-start-1 rounded-control-inner font-mono tracking-mono shadow-none",
                 isFeatured
                   ? "border-node-featured-well-border bg-node-featured-well text-node-featured-text placeholder:text-node-featured-muted hover:border-node-featured-border"
                   : undefined,
@@ -279,11 +279,12 @@ export function QuickCopy({
               size={ButtonSizes.IconSm}
               aria-label={resolveAriaLabel(status)}
               onClick={handleCopyClick}
-              className={
+              className={cn(
+                "rounded-control-inner",
                 isFeatured
                   ? "text-node-featured-text hover:bg-node-featured-well hover:text-node-featured-text active:bg-node-featured-well"
-                  : undefined
-              }
+                  : undefined,
+              )}
             />
           }
         >

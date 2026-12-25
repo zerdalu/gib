@@ -100,7 +100,7 @@ export function ThemeToggle({ className }: ThemeToggleProps): ReactElement {
                     aria-pressed={isSelected}
                     onClick={handleSelect}
                     className={cn(
-                      "text-text-muted hover:text-text-primary",
+                      "rounded-control-inner text-text-muted hover:text-text-primary",
                       "aria-pressed:border-accent-border aria-pressed:bg-accent-subtle aria-pressed:text-accent-primary aria-pressed:shadow-control aria-pressed:hover:bg-accent-subtle aria-pressed:hover:text-accent-primary",
                     )}
                   />
